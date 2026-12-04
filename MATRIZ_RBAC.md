@@ -1,67 +1,67 @@
 # Matriz de permisos de ControlLabs API
 
-**Rama:** `feat/permisos-inventario` · **Alcance:** 29 operaciones de la API bajo `/api/v1`.
+**✓ Permitido · ✗ Denegado.** Busca la acción y lee la columna de tu rol. La última columna explica el alcance.
 
-En Thunder Client, agrega cada ruta a `http://localhost:3560/api/v1`. Reemplaza `:id` por el identificador real. **Sí** indica que el rol puede ejecutar la operación con datos válidos. **No** indica acceso denegado. Cuando el permiso depende del registro, la celda indica cuáles puede usar ese rol. La última columna muestra el código HTTP esperado en caso de éxito.
+**Thunder Client:** agrega la ruta a `http://localhost:3560/api/v1`. Sustituye `:id` por un ID real. Solo salud y login son públicos.
 
 ## Acceso y perfil
 
-| Operación | Método y ruta | Sin sesión | ADMIN | GUARDA | INSTRUCTOR | Éxito |
-|---|---|---|---|---|---|---|
-| Verificar el servidor | `GET /health` | Sí | Sí | Sí | Sí | 200 |
-| Iniciar sesión con correo y contraseña válidos | `POST /auth/login` | Sí | Sí | Sí | Sí | 200 |
-| Consultar el perfil | `GET /auth/me` | No | Su perfil | Su perfil | Su perfil | 200 |
+| Acción | ADMIN | GUARDA | INSTRUCTOR | Método y ruta | Alcance |
+|---|:---:|:---:|:---:|---|---|
+| Verificar el servidor | ✓ | ✓ | ✓ | `GET /health` | Público. |
+| Iniciar sesión | ✓ | ✓ | ✓ | `POST /auth/login` | Público. Requiere credenciales válidas. |
+| Consultar el perfil | ✓ | ✓ | ✓ | `GET /auth/me` | Cada usuario consulta su perfil. |
 
 ## Préstamos
 
-| Operación | Método y ruta | Sin sesión | ADMIN | GUARDA | INSTRUCTOR | Éxito |
-|---|---|---|---|---|---|---|
-| Crear | `POST /loans` | No | No | Sí | No | 201 |
-| Buscar | `GET /loans/search` | No | Todos | Los que creó | Los que le asignaron | 200 |
-| Consultar detalle | `GET /loans/:id` | No | Todos | Los que creó | Los que le asignaron | 200 |
-| Aceptar inventario | `PUT /loans/:id/accept` | No | No | No | Asignado y pendiente | 200 |
-| Eliminar | `DELETE /loans/:id` | No | Solo pendientes | No | No | 204 |
+| Acción | ADMIN | GUARDA | INSTRUCTOR | Método y ruta | Alcance |
+|---|:---:|:---:|:---:|---|---|
+| Crear | ✗ | ✓ | ✗ | `POST /loans` | Se registra a nombre del guarda. |
+| Buscar | ✓ | ✓ | ✓ | `GET /loans/search` | Admin: todos. Guarda: los que creó. Instructor: los asignados. |
+| Consultar detalle | ✓ | ✓ | ✓ | `GET /loans/:id` | Admin: todos. Guarda: los que creó. Instructor: los asignados. |
+| Aceptar inventario | ✗ | ✗ | ✓ | `PUT /loans/:id/accept` | Solo el instructor asignado y si sigue pendiente. |
+| Eliminar | ✓ | ✗ | ✗ | `DELETE /loans/:id` | Solo préstamos pendientes. |
 
 ## Usuarios
 
-| Operación | Método y ruta | Sin sesión | ADMIN | GUARDA | INSTRUCTOR | Éxito |
-|---|---|---|---|---|---|---|
-| Crear | `POST /users` | No | Sí | No | No | 201 |
-| Buscar | `GET /users/search` | No | Sí | No | No | 200 |
-| Consultar detalle | `GET /users/:id` | No | Sí | No | No | 200 |
-| Editar | `PATCH /users/:id` | No | Sí | No | No | 200 |
-| Inactivar | `PUT /users/:id/inactivate` | No | Sí | No | No | 200 |
-| Eliminar | `DELETE /users/:id` | No | Sí | No | No | 204 |
+| Acción | ADMIN | GUARDA | INSTRUCTOR | Método y ruta | Alcance |
+|---|:---:|:---:|:---:|---|---|
+| Crear | ✓ | ✗ | ✗ | `POST /users` | — |
+| Buscar | ✓ | ✗ | ✗ | `GET /users/search` | — |
+| Consultar detalle | ✓ | ✗ | ✗ | `GET /users/:id` | — |
+| Editar | ✓ | ✗ | ✗ | `PATCH /users/:id` | — |
+| Inactivar | ✓ | ✗ | ✗ | `PUT /users/:id/inactivate` | — |
+| Eliminar | ✓ | ✗ | ✗ | `DELETE /users/:id` | — |
 
 ## Salas
 
-| Operación | Método y ruta | Sin sesión | ADMIN | GUARDA | INSTRUCTOR | Éxito |
-|---|---|---|---|---|---|---|
-| Crear | `POST /labs` | No | Sí | No | No | 201 |
-| Buscar | `GET /labs/search` | No | Sí | Sí | Sí | 200 |
-| Consultar detalle | `GET /labs/:id` | No | Sí | Sí | Sí | 200 |
-| Editar | `PATCH /labs/:id` | No | Sí | No | No | 200 |
-| Eliminar | `DELETE /labs/:id` | No | Sí | No | No | 204 |
+| Acción | ADMIN | GUARDA | INSTRUCTOR | Método y ruta | Alcance |
+|---|:---:|:---:|:---:|---|---|
+| Crear | ✓ | ✗ | ✗ | `POST /labs` | — |
+| Buscar | ✓ | ✓ | ✓ | `GET /labs/search` | — |
+| Consultar detalle | ✓ | ✓ | ✓ | `GET /labs/:id` | — |
+| Editar | ✓ | ✗ | ✗ | `PATCH /labs/:id` | — |
+| Eliminar | ✓ | ✗ | ✗ | `DELETE /labs/:id` | — |
 
 ## Equipos
 
-| Operación | Método y ruta | Sin sesión | ADMIN | GUARDA | INSTRUCTOR | Éxito |
-|---|---|---|---|---|---|---|
-| Crear | `POST /equipments` | No | Sí | No | No | 201 |
-| Buscar | `GET /equipments/search` | No | Sí | Sí | Sí | 200 |
-| Consultar detalle | `GET /equipments/:id` | No | Sí | Sí | Sí | 200 |
-| Editar | `PATCH /equipments/:id` | No | Sí | No | No | 200 |
-| Eliminar | `DELETE /equipments/:id` | No | Sí | No | No | 204 |
+| Acción | ADMIN | GUARDA | INSTRUCTOR | Método y ruta | Alcance |
+|---|:---:|:---:|:---:|---|---|
+| Crear | ✓ | ✗ | ✗ | `POST /equipments` | — |
+| Buscar | ✓ | ✓ | ✓ | `GET /equipments/search` | — |
+| Consultar detalle | ✓ | ✓ | ✓ | `GET /equipments/:id` | — |
+| Editar | ✓ | ✗ | ✗ | `PATCH /equipments/:id` | — |
+| Eliminar | ✓ | ✗ | ✗ | `DELETE /equipments/:id` | — |
 
 ## Incidentes
 
-| Operación | Método y ruta | Sin sesión | ADMIN | GUARDA | INSTRUCTOR | Éxito |
-|---|---|---|---|---|---|---|
-| Crear | `POST /incidents` | No | Sí | Sí | Sí | 201 |
-| Buscar | `GET /incidents/search` | No | Todos | Los que reportó | Los que reportó | 200 |
-| Consultar detalle | `GET /incidents/:id` | No | Todos | Los que reportó | Los que reportó | 200 |
-| Actualizar estado | `PATCH /incidents/:id` | No | Sí | No | No | 200 |
-| Eliminar | `DELETE /incidents/:id` | No | Sí | No | No | 204 |
+| Acción | ADMIN | GUARDA | INSTRUCTOR | Método y ruta | Alcance |
+|---|:---:|:---:|:---:|---|---|
+| Crear | ✓ | ✓ | ✓ | `POST /incidents` | — |
+| Buscar | ✓ | ✓ | ✓ | `GET /incidents/search` | Admin: todos. Guarda e instructor: los que reportaron. |
+| Consultar detalle | ✓ | ✓ | ✓ | `GET /incidents/:id` | Admin: todos. Guarda e instructor: los que reportaron. |
+| Actualizar estado | ✓ | ✗ | ✗ | `PATCH /incidents/:id` | — |
+| Eliminar | ✓ | ✗ | ✗ | `DELETE /incidents/:id` | — |
 
 ## Cómo demostrar los permisos en Thunder Client
 
