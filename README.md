@@ -1,6 +1,6 @@
 # control-labs-api
 
-Proyecto de clase actualizado a partir de [jfajardobsena/controllabs77](https://github.com/jfajardobsena/controllabs77), versión `6653b1d41b3facabb0b571a633031ef786446d5b` del 13 de noviembre de 2026. El código y los materiales de esa versión conservan su autoría original.
+
 
 ## Ejecución
 
