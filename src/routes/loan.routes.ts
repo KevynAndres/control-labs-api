@@ -1,3 +1,4 @@
+import { deletePendingLoan } from '../services/catalog.service';
 import { Router } from 'express';
 import { LoanController } from '../controllers/loan.controller';
 import {
@@ -31,4 +32,8 @@ router.put(
 );
 
 
+router.delete('/:id', authorize('ADMIN'), validateLoanIdParameter, async (req, res) => {
+  await deletePendingLoan(BigInt(req.params.id));
+  res.sendStatus(204);
+});
 export default router;

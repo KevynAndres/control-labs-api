@@ -1,13 +1,14 @@
+import { prisma } from '../db/prisma';
 import { NextFunction, Request, Response } from 'express';
 import { JsonWebTokenError, NotBeforeError, TokenExpiredError } from 'jsonwebtoken';
 import { verifyAccessToken } from '../auth/jwt';
 import { UserRole } from '../auth/roles';
 
-export const authenticate = (
+export const authenticate = async (
   req: Request,
   res: Response,
   next: NextFunction
-): void => {
+): Promise<void> => {
   const authorization = req.header('authorization');
   const bearerToken = /^Bearer\s+([^\s]+)$/i.exec(authorization ?? '');
   if (!bearerToken) {
@@ -19,6 +20,11 @@ export const authenticate = (
     const user = verifyAccessToken(bearerToken[1]);
     if (!user) {
       res.status(401).json({ success: false, error: 'El token no es válido.' });
+      return;
+    }
+    const current = await prisma.user.findUnique({ where: { id: user.id }, select: { activo: true, rol: true, email: true } });
+    if (!current?.activo || current.rol !== user.rol || current.email !== user.email) {
+      res.status(401).json({ success: false, error: 'La sesión ha dejado de ser válida.' });
       return;
     }
     req.user = user;

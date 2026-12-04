@@ -5,6 +5,9 @@ import { requestLogger } from './middlewares/logger.middleware';
 import { globalErrorHandler } from './middlewares/errorHandler.middleware';
 const app = express();
 
+app.set('json replacer', (_key: string, value: unknown) =>
+  typeof value === 'bigint' ? value.toString() : value
+);
 app.use(cors());
 app.use(requestLogger);
 app.use(express.json());

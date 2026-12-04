@@ -1,3 +1,5 @@
+import { ZodError } from 'zod';
+import { Prisma } from '@prisma/client';
 import { Request, Response, NextFunction } from 'express';
 import { DomainError } from '../errors/domain.error';
 
@@ -20,6 +22,26 @@ export const globalErrorHandler = (
         return;
     }
 
+    if (err instanceof ZodError) {
+        res.status(400).json({ success: false, error: 'Revisa los campos enviados.', detalles: err.issues });
+        return;
+    }
+    if (err instanceof Prisma.PrismaClientUnknownRequestError && err.message.includes('code: "23001"')) {
+        res.status(409).json({ success: false, error: 'Otro registro depende de este elemento.' });
+        return;
+    }
+    if (err instanceof Prisma.PrismaClientKnownRequestError) {
+        const errors: Record<string, [number, string]> = {
+            P2025: [404, 'Registro no encontrado.'],
+            P2002: [409, 'Ya existe un registro con ese valor.'],
+            P2003: [409, 'La relación entre registros impide esta operación.']
+        };
+        const result = errors[err.code];
+        if (result) {
+            res.status(result[0]).json({ success: false, error: result[1] });
+            return;
+        }
+    }
     if (err instanceof DomainError) {
         res.status(domainErrorStatus[err.code]).json({
             success: false,

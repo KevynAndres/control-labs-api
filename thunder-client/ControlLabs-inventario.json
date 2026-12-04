@@ -1,0 +1,240 @@
+{
+  "client": "Thunder Client",
+  "collectionName": "ControlLabs inventario",
+  "collectionId": "58b1d5d4-8591-4879-8da3-1231e2308baa",
+  "folders": [],
+  "requests": [
+    {
+      "_id": "7f92c3e3-3280-40ec-b8e5-368b055320a5",
+      "colId": "58b1d5d4-8591-4879-8da3-1231e2308baa",
+      "containerId": "",
+      "name": "Health",
+      "url": "{{baseUrl}}/health",
+      "method": "GET",
+      "sortNum": 10000,
+      "headers": [],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "2e04ee4d-728c-46a8-9d6e-63eb642fb81a",
+      "colId": "58b1d5d4-8591-4879-8da3-1231e2308baa",
+      "containerId": "",
+      "name": "Login",
+      "url": "{{baseUrl}}/auth/login",
+      "method": "POST",
+      "sortNum": 20000,
+      "headers": [],
+      "params": [],
+      "tests": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "0e81861d-bc6b-4d46-a7eb-f9f8bf634e9f",
+      "colId": "58b1d5d4-8591-4879-8da3-1231e2308baa",
+      "containerId": "",
+      "name": "Perfil",
+      "url": "{{baseUrl}}/auth/me",
+      "method": "GET",
+      "sortNum": 30000,
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "a15a332c-6f60-40e9-abde-40fdf3674512",
+      "colId": "58b1d5d4-8591-4879-8da3-1231e2308baa",
+      "containerId": "",
+      "name": "Salas",
+      "url": "{{baseUrl}}/labs/search",
+      "method": "GET",
+      "sortNum": 40000,
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "c1f0056b-dfe9-451c-89e5-1246f6aa8736",
+      "colId": "58b1d5d4-8591-4879-8da3-1231e2308baa",
+      "containerId": "",
+      "name": "Equipos",
+      "url": "{{baseUrl}}/equipments/search",
+      "method": "GET",
+      "sortNum": 50000,
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "80347325-696a-4cb0-8193-66c9c4327be7",
+      "colId": "58b1d5d4-8591-4879-8da3-1231e2308baa",
+      "containerId": "",
+      "name": "Usuarios",
+      "url": "{{baseUrl}}/users/search",
+      "method": "GET",
+      "sortNum": 60000,
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "6e893b06-d70c-4266-a571-13262f70be97",
+      "colId": "58b1d5d4-8591-4879-8da3-1231e2308baa",
+      "containerId": "",
+      "name": "Crear préstamo",
+      "url": "{{baseUrl}}/loans",
+      "method": "POST",
+      "sortNum": 70000,
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "tests": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"roomId\": \"{{roomId}}\",\n  \"instructorId\": \"c2eebc99-9c0b-4ef8-bb6d-6bb9bd380c33\",\n  \"numeroPc\": 1\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "990f2ee7-7046-4cf9-9411-9d7a95faf859",
+      "colId": "58b1d5d4-8591-4879-8da3-1231e2308baa",
+      "containerId": "",
+      "name": "Buscar préstamos",
+      "url": "{{baseUrl}}/loans/search",
+      "method": "GET",
+      "sortNum": 80000,
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "f94caa56-5459-4307-b1e9-98f47394e5cd",
+      "colId": "58b1d5d4-8591-4879-8da3-1231e2308baa",
+      "containerId": "",
+      "name": "Detalle",
+      "url": "{{baseUrl}}/loans/{{loanId}}",
+      "method": "GET",
+      "sortNum": 90000,
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "59eba4d5-c3ab-4459-a6c5-9420dee25404",
+      "colId": "58b1d5d4-8591-4879-8da3-1231e2308baa",
+      "containerId": "",
+      "name": "Aceptar préstamo",
+      "url": "{{baseUrl}}/loans/{{loanId}}/accept",
+      "method": "PUT",
+      "sortNum": 100000,
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "36ef6ed5-ed35-4705-9419-39327ccf031e",
+      "colId": "58b1d5d4-8591-4879-8da3-1231e2308baa",
+      "containerId": "",
+      "name": "Crear incidente",
+      "url": "{{baseUrl}}/incidents",
+      "method": "POST",
+      "sortNum": 110000,
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "tests": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"equipmentId\": \"{{equipmentId}}\",\n  \"descripcion\": \"El teclado del equipo requiere revisión.\",\n  \"prioridad\": \"MEDIA\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "060c9751-920b-4576-b080-31c8493183cd",
+      "colId": "58b1d5d4-8591-4879-8da3-1231e2308baa",
+      "containerId": "",
+      "name": "Incidentes",
+      "url": "{{baseUrl}}/incidents/search",
+      "method": "GET",
+      "sortNum": 120000,
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "72a66f36-744e-426d-8969-30e99bbf7fdd",
+      "colId": "58b1d5d4-8591-4879-8da3-1231e2308baa",
+      "containerId": "",
+      "name": "Gestionar incidente",
+      "url": "{{baseUrl}}/incidents/{{incidentId}}",
+      "method": "PATCH",
+      "sortNum": 130000,
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "tests": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"estado\": \"RESUELTA\"\n}",
+        "form": []
+      }
+    }
+  ],
+  "version": "1.2"
+}

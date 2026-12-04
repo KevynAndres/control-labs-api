@@ -11,6 +11,13 @@ Cada fila indica quién puede ejecutar una operación. Todas las rutas de la tab
 | Buscar préstamos | `GET /loans/search` | No | Todos | Los que creó | Los que tiene asignados |
 | Ver un préstamo | `GET /loans/:id` | No | Cualquiera | Uno que creó | Uno asignado |
 | Aceptar el inventario | `PUT /loans/:id/accept` | No | No | No | Solo un préstamo asignado y pendiente |
+| Eliminar préstamo pendiente | `DELETE /loans/:id` | No | Sí | No | No |
+| Administrar usuarios | `POST /users`, `GET /users/search`, `GET, PATCH, DELETE /users/:id`, `PUT /users/:id/inactivate` | No | Sí | No | No |
+| Consultar salas o equipos | `GET /labs/search`, `GET /labs/:id`, `GET /equipments/search`, `GET /equipments/:id` | No | Sí | Sí | Sí |
+| Administrar salas o equipos | `POST /labs`, `POST /equipments`, `PATCH, DELETE /labs/:id`, `PATCH, DELETE /equipments/:id` | No | Sí | No | No |
+| Reportar incidente | `POST /incidents` | No | Sí | Sí | Sí |
+| Consultar incidentes | `GET /incidents/search`, `GET /incidents/:id` | No | Todos | Propios | Propios |
+| Gestionar incidentes | `PATCH, DELETE /incidents/:id` | No | Sí | No | No |
 
 ## Cómo explicarlo en la sustentación
 
