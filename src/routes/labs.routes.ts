@@ -1,40 +1,19 @@
 import { Router } from 'express';
-import { roomService } from '../services/room.service';
+import { RoomController } from '../controllers/room.controller';
 import { authenticate, authorize } from '../middlewares/auth.middleware';
 import { validateRoomId, validateRoomSearch, validateRoomCreate, validateRoomUpdate } from '../middlewares/validateRoom.middleware';
 
 const router = Router();
 router.use(authenticate);
 
-router.get('/search', validateRoomSearch, async (req, res) => {
-  const filters = res.locals.query;
-  const data = await roomService.search(filters);
-  res.json({ success: true, data });
-});
+router.get('/search', validateRoomSearch, RoomController.search);
 
-router.get('/:id', validateRoomId, async (req, res) => {
-  const id = res.locals.id;
-  const data = await roomService.getById(id);
-  res.json({ success: true, data });
-});
+router.get('/:id', validateRoomId, RoomController.getById);
 
-router.post('/', authorize('ADMIN'), validateRoomCreate, async (req, res) => {
-  const input = res.locals.body;
-  const data = await roomService.create(input);
-  res.status(201).json({ success: true, data });
-});
+router.post('/', authorize('ADMIN'), validateRoomCreate, RoomController.create);
 
-router.patch('/:id', authorize('ADMIN'), validateRoomId, validateRoomUpdate, async (req, res) => {
-  const id = res.locals.id;
-  const input = res.locals.body;
-  const data = await roomService.update(id, input);
-  res.json({ success: true, data });
-});
+router.patch('/:id', authorize('ADMIN'), validateRoomId, validateRoomUpdate, RoomController.update);
 
-router.delete('/:id', authorize('ADMIN'), validateRoomId, async (req, res) => {
-  const id = res.locals.id;
-  await roomService.remove(id);
-  res.sendStatus(204);
-});
+router.delete('/:id', authorize('ADMIN'), validateRoomId, RoomController.remove);
 
 export default router;
