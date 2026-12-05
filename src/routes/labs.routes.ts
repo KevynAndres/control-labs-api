@@ -1,39 +1,39 @@
 import { Router } from 'express';
-import { prisma } from '../db/prisma';
+import { roomRepository } from '../repositories/room.repository';
 import { authenticate, authorize } from '../middlewares/auth.middleware';
-import { uuid, roomInput, roomFilter, hasChanges } from '../dtos/catalog.dto';
+import { validateRoomId, validateRoomSearch, validateRoomCreate, validateRoomUpdate } from '../middlewares/validateRoom.middleware';
 
 const router = Router();
 router.use(authenticate);
 
-router.get('/search', async (req, res) => {
-  const filters = roomFilter.parse(req.query);
-  const data = await prisma.room.findMany({ where: { ...filters }, orderBy: { id: 'asc' } });
+router.get('/search', validateRoomSearch, async (req, res) => {
+  const filters = res.locals.query;
+  const data = await roomRepository.search({ ...filters });
   res.json({ success: true, data });
 });
 
-router.get('/:id', async (req, res) => {
-  const id = uuid.parse(req.params.id);
-  const data = await prisma.room.findFirstOrThrow({ where: { id } });
+router.get('/:id', validateRoomId, async (req, res) => {
+  const id = res.locals.id;
+  const data = await roomRepository.detail({ id });
   res.json({ success: true, data });
 });
 
-router.post('/', authorize('ADMIN'), async (req, res) => {
-  const input = roomInput.parse(req.body);
-  const data = await prisma.room.create({ data: input });
+router.post('/', authorize('ADMIN'), validateRoomCreate, async (req, res) => {
+  const input = res.locals.body;
+  const data = await roomRepository.create(input);
   res.status(201).json({ success: true, data });
 });
 
-router.patch('/:id', authorize('ADMIN'), async (req, res) => {
-  const id = uuid.parse(req.params.id);
-  const input = roomInput.partial().refine(hasChanges).parse(req.body);
-  const data = await prisma.room.update({ where: { id }, data: input });
+router.patch('/:id', authorize('ADMIN'), validateRoomId, validateRoomUpdate, async (req, res) => {
+  const id = res.locals.id;
+  const input = res.locals.body;
+  const data = await roomRepository.update(id, input);
   res.json({ success: true, data });
 });
 
-router.delete('/:id', authorize('ADMIN'), async (req, res) => {
-  const id = uuid.parse(req.params.id);
-  await prisma.room.delete({ where: { id } });
+router.delete('/:id', authorize('ADMIN'), validateRoomId, async (req, res) => {
+  const id = res.locals.id;
+  await roomRepository.remove(id);
   res.sendStatus(204);
 });
 

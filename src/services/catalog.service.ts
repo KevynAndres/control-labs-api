@@ -1,3 +1,4 @@
+import { userAdminRepository } from '../repositories/userAdmin.repository';
 import bcrypt from 'bcryptjs';
 import { z } from 'zod';
 import { prisma } from '../db/prisma';
@@ -5,17 +6,17 @@ import { userInput } from '../dtos/catalog.dto';
 import { AuthenticatedUser } from '../auth/authenticated-user';
 import { DomainError } from '../errors/domain.error';
 
-export const publicUser = { id: true, nombre: true, email: true, rol: true, activo: true } as const;
+
 
 export async function createUser(input: z.infer<typeof userInput>) {
   const { password, ...profile } = input;
-  return prisma.user.create({ data: { ...profile, passwordHash: await bcrypt.hash(password, 10) }, select: publicUser });
+  return userAdminRepository.create({ ...profile, passwordHash: await bcrypt.hash(password, 10) });
 }
 
 export async function updateUser(id: string, input: Partial<z.infer<typeof userInput>>) {
   const { password, ...profile } = input;
   const passwordHash = password === undefined ? undefined : await bcrypt.hash(password, 10);
-  return prisma.user.update({ where: { id }, data: { ...profile, passwordHash }, select: publicUser });
+  return userAdminRepository.update(id, { ...profile, passwordHash });
 }
 
 export function visibleIncidents(user: AuthenticatedUser) {
