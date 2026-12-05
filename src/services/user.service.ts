@@ -1,4 +1,4 @@
-import { userAdminRepository } from '../repositories/userAdmin.repository';
+import { userAdminRepository } from '../repositories/prisma-user-admin.repository';
 import type { z } from 'zod';
 import type { userFilter, userInput } from '../dtos/catalog.dto';
 import bcrypt from 'bcryptjs';

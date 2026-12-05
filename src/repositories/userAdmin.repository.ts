@@ -1,22 +1,11 @@
-import { Prisma } from '@prisma/client';
-import { prisma } from '../db/prisma';
+import type { Prisma, User } from '@prisma/client';
 
-const publicUser = { id: true, nombre: true, email: true, rol: true, activo: true } as const;
+type PublicUser = Pick<User, 'id' | 'nombre' | 'email' | 'rol' | 'activo'>;
 
-export const userAdminRepository = {
-  search(where: Prisma.UserWhereInput) {
-    return prisma.user.findMany({ where, select: publicUser, orderBy: { id: 'asc' } });
-  },
-  detail(where: Prisma.UserWhereInput) {
-    return prisma.user.findFirstOrThrow({ where, select: publicUser });
-  },
-  create(data: Prisma.UserUncheckedCreateInput) {
-    return prisma.user.create({ data, select: publicUser });
-  },
-  update(id: string, data: Prisma.UserUncheckedUpdateInput) {
-    return prisma.user.update({ where: { id }, data, select: publicUser });
-  },
-  remove(id: string) {
-    return prisma.user.delete({ where: { id } });
-  }
-};
+export interface UserAdminRepository {
+  search(where: Prisma.UserWhereInput): Promise<PublicUser[]>;
+  detail(where: Prisma.UserWhereInput): Promise<PublicUser>;
+  create(data: Prisma.UserUncheckedCreateInput): Promise<PublicUser>;
+  update(id: string, data: Prisma.UserUncheckedUpdateInput): Promise<PublicUser>;
+  remove(id: string): Promise<void>;
+}

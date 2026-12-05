@@ -1,20 +1,9 @@
-import { Prisma } from '@prisma/client';
-import { prisma } from '../db/prisma';
+import type { Prisma, Room } from '@prisma/client';
 
-export const roomRepository = {
-  search(where: Prisma.RoomWhereInput) {
-    return prisma.room.findMany({ where, orderBy: { id: 'asc' } });
-  },
-  detail(where: Prisma.RoomWhereInput) {
-    return prisma.room.findFirstOrThrow({ where });
-  },
-  create(data: Prisma.RoomUncheckedCreateInput) {
-    return prisma.room.create({ data });
-  },
-  update(id: string, data: Prisma.RoomUncheckedUpdateInput) {
-    return prisma.room.update({ where: { id }, data });
-  },
-  remove(id: string) {
-    return prisma.room.delete({ where: { id } });
-  }
-};
+export interface RoomRepository {
+  search(where: Prisma.RoomWhereInput): Promise<Room[]>;
+  detail(where: Prisma.RoomWhereInput): Promise<Room>;
+  create(data: Prisma.RoomUncheckedCreateInput): Promise<Room>;
+  update(id: string, data: Prisma.RoomUncheckedUpdateInput): Promise<Room>;
+  remove(id: string): Promise<void>;
+}

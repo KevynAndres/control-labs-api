@@ -1,20 +1,9 @@
-import { Prisma } from '@prisma/client';
-import { prisma } from '../db/prisma';
+import type { Prisma, Equipment } from '@prisma/client';
 
-export const equipmentRepository = {
-  search(where: Prisma.EquipmentWhereInput) {
-    return prisma.equipment.findMany({ where, orderBy: { id: 'asc' } });
-  },
-  detail(where: Prisma.EquipmentWhereInput) {
-    return prisma.equipment.findFirstOrThrow({ where });
-  },
-  create(data: Prisma.EquipmentUncheckedCreateInput) {
-    return prisma.equipment.create({ data });
-  },
-  update(id: string, data: Prisma.EquipmentUncheckedUpdateInput) {
-    return prisma.equipment.update({ where: { id }, data });
-  },
-  remove(id: string) {
-    return prisma.equipment.delete({ where: { id } });
-  }
-};
+export interface EquipmentRepository {
+  search(where: Prisma.EquipmentWhereInput): Promise<Equipment[]>;
+  detail(where: Prisma.EquipmentWhereInput): Promise<Equipment>;
+  create(data: Prisma.EquipmentUncheckedCreateInput): Promise<Equipment>;
+  update(id: string, data: Prisma.EquipmentUncheckedUpdateInput): Promise<Equipment>;
+  remove(id: string): Promise<void>;
+}

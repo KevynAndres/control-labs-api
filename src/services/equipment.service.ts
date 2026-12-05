@@ -1,4 +1,4 @@
-import { equipmentRepository } from '../repositories/equipment.repository';
+import { equipmentRepository } from '../repositories/prisma-equipment.repository';
 import type { z } from 'zod';
 import type { equipmentFilter, equipmentInput } from '../dtos/catalog.dto';
 

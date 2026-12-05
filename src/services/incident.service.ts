@@ -1,4 +1,4 @@
-import { incidentRepository } from '../repositories/incident.repository';
+import { incidentRepository } from '../repositories/prisma-incident.repository';
 import type { z } from 'zod';
 import type { incidentFilter, incidentInput, incidentUpdate } from '../dtos/catalog.dto';
 import type { AuthenticatedUser } from '../auth/authenticated-user';

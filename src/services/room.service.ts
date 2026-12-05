@@ -1,4 +1,4 @@
-import { roomRepository } from '../repositories/room.repository';
+import { roomRepository } from '../repositories/prisma-room.repository';
 import type { z } from 'zod';
 import type { roomFilter, roomInput } from '../dtos/catalog.dto';
 
