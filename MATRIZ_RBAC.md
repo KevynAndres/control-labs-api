@@ -84,6 +84,6 @@ Un listado permitido sin registros devuelve **200** con una lista vacía. Una el
 | ¿Quién verifica el token y el rol? | [Middleware de autenticación](src/middlewares/auth.middleware.ts). `authenticate` comprueba la sesión y `authorize` verifica los roles admitidos. |
 | ¿Quién puede crear o aceptar un préstamo? | [Rutas de préstamos](src/routes/loan.routes.ts). El [controlador](src/controllers/loan.controller.ts) utiliza la identidad del token y el [servicio](src/services/loan.service.ts) comprueba la asignación y el estado. |
 | ¿Dónde se protegen los usuarios, salas y equipos? | [Usuarios](src/routes/users.routes.ts), [salas](src/routes/labs.routes.ts) y [equipos](src/routes/equipments.routes.ts). En usuarios se exige administrador para todo el módulo. En salas y equipos el permiso depende de la operación. |
-| ¿Por qué dos roles pueden consultar incidentes y obtener listas distintas? | Las [rutas de incidentes](src/routes/incidents.routes.ts) aplican el filtro `visibleIncidents` del [servicio de catálogo](src/services/catalog.service.ts). |
+| ¿Por qué dos roles pueden consultar incidentes y obtener listas distintas? | Las [rutas de incidentes](src/routes/incidents.routes.ts) aplican el filtro `visibleIncidents` del [servicio de incidentes](src/services/incident.service.ts). |
 
 [Guía de sustentación](SUSTENTACION.md) · [Colección de Thunder Client](thunder-client/ControlLabs-inventario.json)
